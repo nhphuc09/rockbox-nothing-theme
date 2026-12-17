@@ -12,10 +12,21 @@
 %xl(E,m_eq.bmp,0,0,4)
 %xl(U,m_usb.bmp,0,0)
 %xl(R,m_dot.bmp,0,0)
+%xl(L,s_lock.bmp,0,0,2)
+%xl(Z,s_bolt.bmp,0,0,2)
+%xl(G,s_ring.bmp,0,0,13)
+%xl(H,s_ring_low.bmp,0,0,13)
+%xl(J,s_ring_chg.bmp,0,0,13)
+%xl(O,k_lock.bmp,0,0,2)
+%xl(Y,k_bolt.bmp,0,0,2)
+%xl(V,k_ring.bmp,0,0,13)
+%xl(W,k_ring_low.bmp,0,0,13)
+%xl(X,k_ring_chg.bmp,0,0,13)
 %Cl(0,0,32,32,c,c)
 # which screen is this? (%cs: 10 quick screen, 11 pitch, 21 USB)
 %?if(%cs,=,21)<%Vd(u)%VI(usb)|%?if(%cs,=,10)<%Vd(q)%VI(full)|%?if(%cs,=,11)<%Vd(q)%VI(full)|%VI(list)%?mp<%Vd(z)|%Vd(m)>>>>
 %?if(%cs,=,21)<|%?if(%cs,=,10)<|%?if(%cs,=,11)<|%?if(%Lt,=,Rockbox)<%?cc<%Vd(k)|%Vd(t)>|%Vd(t)>>>>
+%?if(%cs,=,21)<%Vd(s)|%?if(%cs,=,10)<%Vd(s)|%?if(%cs,=,11)<%Vd(s)|%?if(%Lt,=,Rockbox)<%?cc<|%Vd(s)>|%Vd(s)>>>>
 
 # list area used by every menu
 %Vi(list,12,52,296,130,-)
@@ -31,17 +42,20 @@
 %Vf(F5F5F5)
 %s%?Lt<%Lt|Rockbox>
 
-%Vl(t,188,12,120,24,5)
-%Vf(AFAFAF)
-%ar%?mh<LOCK  |>%?bc<+|>%bl%%
+# status corner on every page but the main menu: lock (Hold), time, bolt (charging),
+# Glyph ring battery (white, red at 20% or less, red with a centre dot while charging)
+%Vl(s,202,18,10,14,-)
+%?mh<%xd(Lb)|%xd(La)>
 
-%Vl(q,188,12,120,24,5)
+%Vl(s,212,12,60,24,5)
 %Vf(AFAFAF)
-%ar%?mh<LOCK  |>%?bc<+|>%bl%%
+%ar%?cc<%cH:%cM|>
 
-%Vl(u,188,12,120,24,5)
-%Vf(AFAFAF)
-%ar%?mh<LOCK  |>%?bc<+|>%bl%%
+%Vl(s,276,18,10,14,-)
+%?bc<%xd(Zb)|%xd(Za)>
+
+%Vl(s,290,16,18,18,-)
+%?bc<%?bl<%xd(Ja)|%xd(Ja)|%xd(Jb)|%xd(Jc)|%xd(Jd)|%xd(Je)|%xd(Jf)|%xd(Jg)|%xd(Jh)|%xd(Ji)|%xd(Jj)|%xd(Jk)|%xd(Jl)|%xd(Jm)>|%?if(%bl,<,21)<%?bl<%xd(Ha)|%xd(Ha)|%xd(Hb)|%xd(Hc)|%xd(Hd)|%xd(He)|%xd(Hf)|%xd(Hg)|%xd(Hh)|%xd(Hi)|%xd(Hj)|%xd(Hk)|%xd(Hl)|%xd(Hm)>|%?bl<%xd(Ga)|%xd(Ga)|%xd(Gb)|%xd(Gc)|%xd(Gd)|%xd(Ge)|%xd(Gf)|%xd(Gg)|%xd(Gh)|%xd(Gi)|%xd(Gj)|%xd(Gk)|%xd(Gl)|%xd(Gm)>>>
 
 # main menu: big dot clock, date and battery
 %Vl(k,12,10,108,28,2)
@@ -52,9 +66,18 @@
 %Vf(AFAFAF)
 %ar%ca %cd %cb
 
-%Vl(k,124,25,184,24,5)
+%Vl(k,204,31,10,14,-)
+%?mh<%xd(Ob)|%xd(Oa)>
+
+%Vl(k,218,31,10,14,-)
+%?bc<%xd(Yb)|%xd(Ya)>
+
+%Vl(k,232,25,52,24,5)
 %Vf(AFAFAF)
-%ar%?mh<LOCKED  |>%?bc<CHARGING|BATTERY> %bl%%
+%ar%bl%%
+
+%Vl(k,290,29,18,18,-)
+%?bc<%?bl<%xd(Xa)|%xd(Xa)|%xd(Xb)|%xd(Xc)|%xd(Xd)|%xd(Xe)|%xd(Xf)|%xd(Xg)|%xd(Xh)|%xd(Xi)|%xd(Xj)|%xd(Xk)|%xd(Xl)|%xd(Xm)>|%?if(%bl,<,21)<%?bl<%xd(Wa)|%xd(Wa)|%xd(Wb)|%xd(Wc)|%xd(Wd)|%xd(We)|%xd(Wf)|%xd(Wg)|%xd(Wh)|%xd(Wi)|%xd(Wj)|%xd(Wk)|%xd(Wl)|%xd(Wm)>|%?bl<%xd(Va)|%xd(Va)|%xd(Vb)|%xd(Vc)|%xd(Vd)|%xd(Ve)|%xd(Vf)|%xd(Vg)|%xd(Vh)|%xd(Vi)|%xd(Vj)|%xd(Vk)|%xd(Vl)|%xd(Vm)>>>
 
 # mini player card (the card is part of the backdrop)
 %Vl(m,12,194,32,32,-)

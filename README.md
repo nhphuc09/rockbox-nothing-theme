@@ -30,7 +30,7 @@ A Rockbox theme for the **iPod Classic (320×240)** in the style of Nothing and 
 - **Menus**: big dot clock and date on the main menu, dot-grid background, and a mini player card.
 - **USB screen**: when the iPod is connected to a computer, Rockbox's own USB logo is replaced by a dot-matrix USB symbol, `CONNECTED / TO COMPUTER` and a `DO NOT UNPLUG` card.
 - **Quick Screen and Pitch screen**: a dot-matrix `QUICK` / `PITCH` title and a layout with room for every item.
-- **Status**: the battery corner shows `+` while charging and `LOCK` when the Hold switch is on.
+- **Glyph ring battery**: a ring of 12 dots that lights up clockwise with the real battery level, inspired by the Glyph lights. It turns to the accent colour at 20% or less, and gets a centre dot while charging. Next to it: the time, a dot-matrix bolt while charging and a dot-matrix lock when the Hold switch is on.
 - **Effects**:
   - a blinking accent dot while music plays
   - animated dot-matrix equaliser
@@ -47,6 +47,8 @@ A Rockbox theme for the **iPod Classic (320×240)** in the style of Nothing and 
 ![Variants](assets/variants.png)
 
 ![USB and Quick Screen](assets/screens.png)
+
+![Glyph ring battery](assets/status.png)
 
 ### Installation
 
@@ -71,7 +73,7 @@ Theme Rockbox cho **iPod Classic (320×240)** theo phong cách điện thoại N
 - **Menu**: đồng hồ chấm lớn và ngày ở menu chính, nền lưới chấm, thẻ mini player.
 - **Màn hình USB**: khi cắm iPod vào máy tính, logo USB mặc định của Rockbox được thay bằng biểu tượng USB vẽ bằng chấm, chữ `CONNECTED / TO COMPUTER` và thẻ `DO NOT UNPLUG`.
 - **Quick Screen và màn hình Pitch**: tiêu đề `QUICK` / `PITCH` chữ chấm, bố cục đủ chỗ cho mọi mục.
-- **Trạng thái**: góc pin hiện `+` khi đang sạc và `LOCK` khi gạt nút Hold.
+- **Pin dạng vòng Glyph**: vòng 12 chấm sáng dần theo chiều kim đồng hồ theo mức pin thật, lấy cảm hứng từ đèn Glyph. Vòng chuyển sang màu nhấn khi pin còn 20% trở xuống, và có thêm chấm ở giữa khi đang sạc. Bên cạnh là giờ, tia sét chấm khi đang sạc và ổ khoá chấm khi gạt nút Hold.
 - **Hiệu ứng**:
   - chấm màu nhấp nháy khi đang phát nhạc
   - sóng nhạc dạng ma trận chấm chuyển động
@@ -86,6 +88,8 @@ Theme Rockbox cho **iPod Classic (320×240)** theo phong cách điện thoại N
 | `cmf` | xám than | cam | vuông bo góc |
 
 ![Màn hình USB và Quick Screen](assets/screens.png)
+
+![Pin dạng vòng Glyph](assets/status.png)
 
 ### Cài đặt
 

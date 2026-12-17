@@ -1,0 +1,91 @@
+# cmf: Nothing / CMF-style Now Playing - Rockbox, iPod Classic (320x240)
+%wd
+%X(backdrop.bmp)
+%Fl(2,28-Dot57-Big.fnt)
+%Fl(3,36-Dot57.fnt)
+%Fl(4,24-Dot57-Bold.fnt)
+%Fl(5,24-Dot57.fnt)
+%xl(D,blink.bmp,0,0,2)
+%xl(E,eq.bmp,0,0,4)
+%xl(N,noart.bmp,0,0)
+%xl(M,artmask.bmp,0,0)
+%xl(B,pb_bg.bmp,0,0)
+%xl(S,shuffle.bmp,24,18,2)
+%xl(V,prev.bmp,86,20)
+%xl(P,play.bmp,138,6,2)
+%xl(X,next.bmp,210,20)
+%xl(R,repeat.bmp,272,18,3)
+%xl(O,speaker.bmp,18,14)
+%xl(G,vol_bg.bmp,0,0)
+%Cl(0,0,108,108,c,c)
+%?mv<%Vd(v)|%Vd(c)>
+%?pE(15)<%Vd(q)|%Vd(a)>
+
+# blinking accent dot + label
+%V(12,14,8,8,-)
+%t(0.5)%?mp<%xd(Da)|%xd(Db)|%xd(Da)|%xd(Db)|%xd(Db)>;%t(0.5)%xd(Da)
+
+%V(24,6,170,24,5)
+%Vf(F5F5F5)
+NOW PLAYING
+
+%V(230,6,78,24,5)
+%Vf(AFAFAF)
+%ar%pp/%pe
+
+# round album art ("vinyl")
+%V(12,34,108,108,-)
+%?C<%Cd|%xd(N)>
+%xd(M)
+
+# big dot-matrix elapsed time + equaliser
+%V(134,34,132,28,2)
+%Vf(F5F5F5)
+%pc
+
+%V(284,36,20,24,-)
+%t(0.15)%?mp<|%xd(Ea)|%xd(Ea)>;%t(0.15)%?mp<|%xd(Eb)|%xd(Ea)>;%t(0.15)%?mp<|%xd(Ec)|%xd(Ea)>;%t(0.15)%?mp<|%xd(Ed)|%xd(Ea)>
+
+# title / artist / album or NEXT
+%V(134,66,174,24,4)
+%Vf(F5F5F5)
+%s%?it<%it|%fn>
+
+%V(134,92,174,24,5)
+%Vf(AFAFAF)
+%s%?ia<%ia|%?aa<%aa|Unknown artist>>
+
+%Vl(a,134,116,174,24,5)
+%Vf(AFAFAF)
+%s%?id<%id|>
+
+%Vl(q,134,116,174,24,5)
+%Vf(FF621A)
+%sNEXT > %?It<%It|%Fn>
+
+# dotted progress
+%V(12,150,296,4,-)
+%pb(0,0,296,4,pb_fill.bmp,backdrop,B)
+
+%V(12,156,296,24,5)
+%Vf(AFAFAF)
+%al-%pr%ar%pt
+
+# controls
+%Vl(c,0,182,320,58,-)
+%?ps<%xd(Sb)|%xd(Sa)>
+%xd(V)
+%?mp<%xd(Pa)|%xd(Pb)|%xd(Pa)|%xd(Pb)|%xd(Pb)>
+%xd(X)
+%?mm<%xd(Ra)|%xd(Rb)|%xd(Rc)|%xd(Rb)|%xd(Rb)>
+
+# volume popup
+%Vl(v,0,182,320,58,-)
+%xd(O)
+
+%Vl(v,50,206,180,4,-)
+%pv(0,0,180,4,vol_fill.bmp,backdrop,G)
+
+%Vl(v,238,196,72,24,5)
+%Vf(F5F5F5)
+%ar%pv dB

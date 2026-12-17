@@ -50,10 +50,10 @@
 
 %Vl(m,52,208,190,24,5)
 %Vf(5A5A5A)
-%s%?ia<%ia|%?aa<%aa|>>
+%s%?ia<%ia|%?iA<%iA|>>
 
 %Vl(m,252,204,15,12,-)
-%t(0.15)%?mp<|%xd(Ea)|%xd(Ea)>;%t(0.15)%?mp<|%xd(Eb)|%xd(Ea)>;%t(0.15)%?mp<|%xd(Ec)|%xd(Ea)>;%t(0.15)%?mp<|%xd(Ed)|%xd(Ea)>
+%t(0.2)%?mp<|%xd(Ea)|%xd(Ea)>;%t(0.2)%?mp<|%xd(Eb)|%xd(Ea)>;%t(0.2)%?mp<|%xd(Ec)|%xd(Ea)>;%t(0.2)%?mp<|%xd(Ed)|%xd(Ea)>
 
 %Vl(m,274,195,30,30,-)
 %?mp<%xd(Pa)|%xd(Pb)|%xd(Pa)|%xd(Pb)|%xd(Pb)>

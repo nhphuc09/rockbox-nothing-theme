@@ -10,21 +10,38 @@
 %xl(K,m_track.bmp,0,0)
 %xl(P,m_play.bmp,0,0,2)
 %xl(E,m_eq.bmp,0,0,4)
+%xl(U,m_usb.bmp,0,0)
+%xl(R,m_dot.bmp,0,0)
 %Cl(0,0,32,32,c,c)
-%?mp<%Vd(z)|%Vd(m)>
-%?if(%Lt,=,Rockbox)<%?cc<%Vd(k)|%Vd(t)>|%Vd(t)>
+# which screen is this? (%cs: 10 quick screen, 11 pitch, 21 USB)
+%?if(%cs,=,21)<%Vd(u)%VI(usb)|%?if(%cs,=,10)<%Vd(q)%VI(full)|%?if(%cs,=,11)<%Vd(q)%VI(full)|%VI(list)%?mp<%Vd(z)|%Vd(m)>>>>
+%?if(%cs,=,21)<|%?if(%cs,=,10)<|%?if(%cs,=,11)<|%?if(%Lt,=,Rockbox)<%?cc<%Vd(k)|%Vd(t)>|%Vd(t)>>>>
 
 # list area used by every menu
-%Vi(-,0,52,320,130,-)
+%Vi(list,12,52,296,130,-)
+
+# quick screen and pitch screen: Rockbox lays these out in 7 lines
+%Vi(full,12,52,296,184,-)
+
+# USB screen: Rockbox draws its logo in the UI viewport, so make that one invisible pixel
+%Vi(usb,0,0,1,1,-)%Vf(000000)%Vb(000000)
 
 # header: page title in dot-matrix type
-%Vl(t,12,6,210,36,3)
+%Vl(t,12,6,172,36,3)
 %Vf(FFFFFF)
 %s%?Lt<%Lt|Rockbox>
 
-%Vl(t,228,12,80,24,5)
+%Vl(t,188,12,120,24,5)
 %Vf(AAAAAA)
-%ar%bl%%
+%ar%?mh<LOCK  |>%?bc<+|>%bl%%
+
+%Vl(q,188,12,120,24,5)
+%Vf(AAAAAA)
+%ar%?mh<LOCK  |>%?bc<+|>%bl%%
+
+%Vl(u,188,12,120,24,5)
+%Vf(AAAAAA)
+%ar%?mh<LOCK  |>%?bc<+|>%bl%%
 
 # main menu: big dot clock, date and battery
 %Vl(k,12,10,108,28,2)
@@ -37,7 +54,7 @@
 
 %Vl(k,124,25,184,24,5)
 %Vf(AAAAAA)
-%arBATTERY %bl%%
+%ar%?mh<LOCKED  |>%?bc<CHARGING|BATTERY> %bl%%
 
 # mini player card (the card is part of the backdrop)
 %Vl(m,12,194,32,32,-)
@@ -65,3 +82,35 @@
 %Vl(z,6,198,308,24,5)
 %Vf(AAAAAA)
 %acNOTHING PLAYING
+
+# quick screen / pitch screen header
+%Vl(q,12,6,172,36,3)
+%Vf(FFFFFF)
+%?if(%cs,=,10)<QUICK|PITCH>
+
+# USB screen
+%Vl(u,12,6,172,36,3)
+%Vf(FFFFFF)
+USB
+
+%Vl(u,112,56,96,66,-)
+%xd(U)
+
+%Vl(u,0,128,320,24,4)
+%Vf(FFFFFF)
+%acCONNECTED
+
+%Vl(u,0,152,320,24,5)
+%Vf(AAAAAA)
+%acTO COMPUTER
+
+%Vl(u,18,196,8,8,-)
+%xd(R)
+
+%Vl(u,34,188,272,24,5)
+%Vf(D71921)
+DO NOT UNPLUG
+
+%Vl(u,34,210,272,24,5)
+%Vf(AAAAAA)
+EJECT ON THE PC FIRST
